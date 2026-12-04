@@ -4,16 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <!-- Page title displayed in the browser tab. -->
     <title>Login - Campus Marketplace</title>
+    <!-- Load the authentication page styles. -->
     <link rel="stylesheet" href="auth.css">
+    <!-- Load the JavaScript file after the HTML is parsed. -->
     <script src="auth.js" defer></script>
 </head>
 <body>
+    <!-- Main container for the login page. -->
     <main class="auth-container">
         <div class="auth-card">
             <h1>Welcome Back</h1>
             <p>Login to Campus Marketplace</p>
 
+             <!-- Login form: collects the user's username and password. -->
             <form id="login-form">
                 <label for="username">Username</label>
                 <input
@@ -27,23 +32,23 @@
 
                 <label for="password">Password</label>
                 <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    required
+                    type="password" id="password"
+                    name="password" required
                     autocomplete="current-password"
                 >
 
+                <!-- Submit the form to the login handler in auth.js. -->
                 <button type="submit">Login</button>
             </form>
 
+             <!-- Display login success or error messages. -->
             <p id="auth-message" role="alert"></p>
 
-            <p>
-                Don't have an account?
-                <a href="register.html">Register</a>
+            <p> <!-- Link to the registration page for new users. -->
+                Don't have an account? <a href="register.html">Register</a>
             </p>
 
+             <!-- Return to the Campus Marketplace home page. -->
             <a href="../index.html">Back to Home</a>
         </div>
     </main>

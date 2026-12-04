@@ -4,16 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Page title displayed in the browser tab. -->
     <title>Register - Campus Marketplace</title>
+     <!-- Load the authentication page styles. -->
     <link rel="stylesheet" href="auth.css">
+     <!-- Load the JavaScript file after the HTML is parsed. -->
     <script src="auth.js" defer></script>
 </head>
 <body>
+    <!-- Main container for the registration page. -->
     <main class="auth-container">
         <div class="auth-card">
             <h1>Create Account</h1>
             <p>Join Campus Marketplace</p>
 
+            <!-- Registration form: collects the new user's details. -->
             <form id="register-form">
                 <label for="username">Username</label>
                 <input
@@ -33,16 +38,18 @@
                     autocomplete="new-password"
                 >
 
+                <!-- Submit the form to the registration handler in auth.js. -->
                 <button type="submit">Register</button>
             </form>
 
+            <!-- Display registration success or error messages. -->
             <p id="auth-message" role="alert"></p>
 
-            <p>
-                Already have an account?
-                <a href="login.html">Login</a>
+            <p> <!-- Link to the login page for existing users. -->
+                Already have an account? <a href="login.html">Login</a>
             </p>
 
+            <!-- Return to the Campus Marketplace home page. -->
             <a href="../index.html">Back to Home</a>
         </div>
     </main>
