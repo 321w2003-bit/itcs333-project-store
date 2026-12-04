@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Campus Marketplace</title>
+    <link rel="stylesheet" href="auth.css">
+    <script src="auth.js" defer></script>
+</head>
+<body>
+    <main class="auth-container">
+        <div class="auth-card">
+            <h1>Create Account</h1>
+            <p>Join Campus Marketplace</p>
+
+            <form id="register-form">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    maxlength="50"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    required
+                    autocomplete="new-password"
+                >
+
+                <button type="submit">Register</button>
+            </form>
+
+            <p id="auth-message" role="alert"></p>
+
+            <p>
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+
+            <a href="../index.html">Back to Home</a>
+        </div>
+    </main>
+</body>
+</html>

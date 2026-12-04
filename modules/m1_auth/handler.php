@@ -34,19 +34,15 @@ switch (true){
         $username = trim((string) ($b['username'] ?? ''));  #gets the username/password trim: to remove the spaces
         $password = (string) ($b['password'] ?? '');
 
-        $isAdmin = $b['is_admin'] ?? 0 ; #check if the fields are empty or not
-        if (!in_array($isAdmin, [0,1,'0','1'], true)){
-            send_error(422, "VALIDATION", ['fields'=> ['is_admin' => 'must be 0 or 1']]);
-        }
-        $isAdmin= (int) $isAdmin;
+        $isAdmin = 0;
 
         $fields = [];
 
         if ($username === ''){
-            $fields['username'] = 'REQUIRED';
+            $fields['username'] = 'required';
         }
 
-        if (strlen ($username) > 50){ 
+        if (mb_strlen ($username) > 50){
             $fields['username'] = 'must not exceed 50 characters';
         }
 
@@ -71,10 +67,10 @@ switch (true){
             'id'=> $id , 'username'=> $username, 'is_admin'=> $isAdmin
         ]);
     }
-    
+
     #LOG IN
     case $method ==='POST' && $rest === '/login': {
-        $b = json_body();    
+        $b = json_body();
         $u = isset($b['username']) ? m1_find_user($pdo,(string)$b['username']) : null;
 
         if(
@@ -82,7 +78,7 @@ switch (true){
                 (string) ($b['password'] ?? ''), $u['password_hash']))
         {
             send_error(401,'INVALID_CREDENTIALS');
-        
+
         }
 
         session_regenerate_id(true);
