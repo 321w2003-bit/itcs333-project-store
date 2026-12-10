@@ -1,0 +1,22 @@
+/* Page layout */
+body { font-family: Arial, sans-serif; margin: 0; padding: 24px; }
+
+/* Error banner (hidden until showBanner() runs) */
+.error-banner {
+  background: #fdecea;
+  color: #b71c1c;
+  border: 1px solid #f5c6c0;
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin: 12px 0;
+  display: none;
+}
+
+/* One cart line */
+.card { border: 1px solid #ccc; border-radius: 6px; padding: 12px; margin-bottom: 12px; }
+.card h3 { margin: 0 0 8px; }
+.card input { width: 60px; }
+.card button { cursor: pointer; margin-left: 8px; }
+
+/* Total at the bottom */
+#cart-total { font-weight: bold; margin-top: 16px; }
