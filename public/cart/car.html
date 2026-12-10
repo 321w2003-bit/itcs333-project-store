@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Makes the page scale properly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Cart - Campus Marketplace</title>
+  <!-- All styling lives in cart.css (kept out of the HTML for cleanliness) -->
+  <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+  <h1>My Cart</h1>
+  <p><a href="../index.html">&larr; Back to products</a></p>
+
+  <!-- Hidden by default. cart.js fills it with a message and shows it when something fails.
+       role="alert" makes screen readers announce the message automatically. -->
+  <div id="error-banner" class="error-banner" role="alert"></div>
+
+  <section id="app">
+    <!-- cart.js replaces this placeholder text with the cart lines (or "Your cart is empty.") -->
+    <div id="cart-list">Loading cart...</div>
+    <!-- cart.js writes the grand total here -->
+    <p id="cart-total"></p>
+  </section>
+
+  <!-- Standalone page: does not load ../app.js (it would also fetch the catalog). -->
+  <script src="cart.js"></script>
+</body>
+</html>
