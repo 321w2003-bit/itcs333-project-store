@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Campus Marketplace</title>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="order.css">
+</head>
+<body data-page="checkout">
+  
+ <header class="site-header">
+  <h1><a href="../index.html">Campus Marketplace</a></h1>
+  <nav class="orders-nav" aria-label="Orders Navigation">
+    <a href="history.html">History</a>
+    <a href="detail.html">Details</a>
+    <a href="checkout.html">Checkout</a>
+  </nav>
+</header>
+  </header>
+  <main>
+    <div id="error-banner" class="error-banner" role="alert"></div>
+    <div id="notice" class="notice" role="alert"></div>
+    <section class="panel">
+      <h2>Checkout</h2>
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th class="num">Qty</th>
+            <th class="num">Price</th>
+            <th class="num">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody id="cart-body">
+          <tr><td colspan="4" class="muted">Loading…</td></tr>
+        </tbody>
+      </table>
+      <div class="total-row">Total: <span id="cart-total">$0.00</span></div>
+      <div class="actions">
+        <button id="place-order" class="btn" type="button">Place order</button>
+      </div>
+    </section>
+  </main>
+  <script src="../app.js"></script>
+  <script src="../site.js"></script>
+  <script src="orders.js"></script>
+</body>
+</html>
