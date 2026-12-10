@@ -1,8 +1,6 @@
 <?php
 declare(strict_types=1);
 
-
-
 $rest = $GLOBALS['__route']['rest'] ?? '';
 $method = http_method();
 $pdo = db();
