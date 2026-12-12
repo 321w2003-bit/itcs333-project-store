@@ -1,25 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Products | Campus Marketplace</title>
-  <link rel="stylesheet" href="catalog.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Products | Campus Marketplace</title>
+    <link rel="stylesheet" href="catalog.css">
 </head>
 <body>
-  <main>
-    <a href="../index.html">Home</a>
-    <h1>Campus Marketplace</h1>
-    <div class="filters">
-      <input id="search" type="search" placeholder="Search products" aria-label="Search products">
-      <select id="category" aria-label="Category">
-        <option value="">All categories</option>
-      </select>
-    </div>
-    <p id="message" role="status">Loading products…</p>
-    <ul id="products" class="grid"></ul>
-  </main>
-  <script src="../app.js"></script>
-  <script src="catalog.js"></script>
+    <main>
+        <a href="../index.html">Home</a>
+
+        <h1>Campus Marketplace</h1>
+
+        <div class="filters">
+            <input
+                id="search"
+                type="search"
+                placeholder="Search products"
+                aria-label="Search products"
+            >
+
+            <select id="category" aria-label="Category">
+                <option value="">All categories</option>
+            </select>
+        </div>
+
+        <p id="message" role="status">Loading products…</p>
+
+        <ul id="products" class="grid"></ul>
+    </main>
+
+    <script src="../app.js"></script>
+    <script src="catalog.js"></script>
 </body>
 </html>
