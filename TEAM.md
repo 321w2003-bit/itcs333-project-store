@@ -13,7 +13,7 @@
 | Week | Student | What I did (module, files, PRs) |
 |---|---|---|
 | 4 |  |  |
-| 6 |  |  |
+| 6 | Zahraa Sayed Saeed Mohamed |  |
 | 10 | Bibi Fatima Mohammed | Implemented M4 Orders checkout, order history and order detail; added code comments. Files: handler.php, checkout.html, history.html, detail.html, orders.css, orders.js. |
 | 13 | Ruqaiah | Implemented M1 Authentication registration and session flows; added code comments. Files: auth.css, auth.js, login.html, register.html. |
 
