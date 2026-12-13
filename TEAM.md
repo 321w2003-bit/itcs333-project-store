@@ -4,8 +4,8 @@
 | Student ID | Name | Module(s) owned |
 |---|---|---|
 | 202405277 | Ruqaiah Najeeb Qayed | m1_auth |
-| 20XXXXXX |  | m2_catalog |
-| 20XXXXXX |  | m3_cart |
+| 20408507 | Zahraa Sayed Saeed Mohamed  | m2_catalog |
+| 202307679 | LAYLA HUSAIN ALI  | m3_cart |
 | 202403323| Bibi Fatima Mohammed | m4_orders |
 | 20XXXXXX |  | m5_admin |
 
