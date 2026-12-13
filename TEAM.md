@@ -3,7 +3,7 @@
 ## Members & module allocation
 | Student ID | Name | Module(s) owned |
 |---|---|---|
-| 20XXXXXX |  | m1_auth |
+| 202405277 | Ruqaiah Najeeb Qayed | m1_auth |
 | 20XXXXXX |  | m2_catalog |
 | 20XXXXXX |  | m3_cart |
 | 20XXXXXX |  | m4_orders |
@@ -15,5 +15,5 @@
 | 4 |  |  |
 | 6 |  |  |
 | 10 |  |  |
-| 13 |  |  |
+| 13 | Ruqaiah | Implemented M1 Authentication registration and session flows; added code comments. Files: auth.css, auth.js, login.html, register.html. |
 
