@@ -99,7 +99,17 @@ const detail = document.getElementById('detail');
 
 if (detail) {
     const id = new URLSearchParams(location.search).get('id');
-    detail.hidden = true;
+    const message = document.getElementById('message');
+    const icon = document.getElementById('product-icon');
+    const info = document.getElementById('product-info');
+
+    const productIcons = {
+        'notebook': '📓',
+        'pen': '🖊️',
+        'usb drive 32gb': '💾',
+        'web development book': '📘',
+        'headphones': '🎧'
+    };
 
     (async () => {
         try {
@@ -107,9 +117,75 @@ if (detail) {
 
             const p = await getJson('/products/' + id);
 
-            addText(detail, 'h1', p.name);
-            addText(detail, 'p', 'Price: ' + p.price.toFixed(2));
-            addText(detail, 'p', stockText(p.stock));
+            icon.textContent = productIcons[p.name.toLowerCase()] || '🛍️';
+
+            addText(info, 'h2', p.name);
+            addText(info, 'p', 'Price: $' + Number(p.price).toFixed(2));
+            addText(info, 'p', stockText(p.stock));
+
+            const quantityLabel = document.createElement('label');
+            quantityLabel.textContent = 'Quantity: ';
+
+            const quantity = document.createElement('input');
+            quantity.type = 'number';
+            quantity.min = '1';
+            quantity.value = '1';
+            quantity.max = String(p.stock);
+            quantity.className = 'product-quantity';
+            quantityLabel.appendChild(quantity);
+            info.appendChild(quantityLabel);
+
+            const addButton = document.createElement('button');
+            addButton.type = 'button';
+            addButton.className = 'add-cart-button';
+            addButton.textContent = 'Add to Cart';
+            addButton.disabled = Number(p.stock) < 1;
+            info.appendChild(addButton);
+
+            addButton.addEventListener('click', async () => {
+                const qty = Number(quantity.value);
+
+                if (!Number.isInteger(qty) || qty < 1 || qty > Number(p.stock)) {
+                    message.textContent = 'Please enter a valid quantity.';
+                    return;
+                }
+
+                addButton.disabled = true;
+                addButton.textContent = 'Adding...';
+                message.textContent = '';
+
+                try {
+                    const response = await apiFetch('/api/cart', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            product_id: Number(p.id),
+                            qty: qty
+                        })
+                    });
+
+                    if (!response) throw new Error('Cart service unavailable.');
+
+                    if (response.status === 401) {
+                        window.location.href = '../auth/login.html';
+                        return;
+                    }
+
+                    if (!response.ok) {
+                        const error = await response.json().catch(() => ({}));
+                        throw new Error(error.error || 'Could not add product to cart.');
+                    }
+
+                    message.textContent = '✓ Product added to your cart successfully!';
+                    message.style.color = '#15803d';
+                } catch (error) {
+                    message.textContent = error.message;
+                    message.style.color = '#b91c1c';
+                } finally {
+                    addButton.disabled = false;
+                    addButton.textContent = 'Add to Cart';
+                }
+            });
 
             detail.hidden = false;
             message.textContent = '';
@@ -120,4 +196,3 @@ if (detail) {
         }
     })();
 }
-
