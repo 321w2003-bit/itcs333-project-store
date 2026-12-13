@@ -20,7 +20,10 @@ function hideBanner() {
 // Fetch wrapper that degrades gracefully on 503/network errors.
 async function apiFetch(path, options) {
   try {
-    const res = await fetch(path, options);
+    const res = await fetch(path, {
+     ...options,
+     credentials: 'same-origin'
+    });
     if (res.status === 503) {
       showBanner('A service is temporarily unavailable (503). Some features may not work.');
       return null;

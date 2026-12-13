@@ -1,4 +1,4 @@
-const CATALOG_API = '/api.php/catalog';
+﻿const CATALOG_API = '/api/catalog';
 
 async function getJson(path) {
     const result = await apiFetch(CATALOG_API + path);
@@ -120,3 +120,4 @@ if (detail) {
         }
     })();
 }
+

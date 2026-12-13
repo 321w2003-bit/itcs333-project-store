@@ -1,0 +1,47 @@
+
+.site-header {
+  padding: 16px 24px;
+  background: #ffffff;
+  border-bottom: 2px solid #1a4f8a;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.site-header h1 a {
+  color: #1a4f8a;
+  text-decoration: none;
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.main-nav a {
+  color: #1a4f8a;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.main-nav a:hover {
+  text-decoration: underline;
+}
+
+.main-nav button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 4px;
+  background: #1a4f8a;
+  color: white;
+  cursor: pointer;
+}
