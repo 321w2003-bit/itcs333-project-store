@@ -1,4 +1,4 @@
-
+﻿
 'use strict';
 
 // Display success or error messages on the authentication pages.
@@ -20,6 +20,12 @@ async function registerUser(event) {
     const form = event.currentTarget;
     const username = form.username.value.trim();
     const password = form.password.value;
+    const confirmPassword = form["confirm-password"].value;
+
+    if (password !== confirmPassword) {
+        showAuthMessage('Passwords do not match.');
+        return;
+    }
 
     try {// Send the registration details to the backend.
         const response = await fetch('/api/auth/register', {
@@ -63,7 +69,6 @@ async function loginUser(event) {
     const form = event.currentTarget;
     const username = form.username.value.trim();
     const password = form.password.value;
-
     try {// Send the login details to the backend API.
         const response = await fetch('/api/auth/login', {
             method: 'POST',
@@ -105,3 +110,5 @@ document.addEventListener('DOMContentLoaded', () => {
         loginForm.addEventListener('submit', loginUser);
     }
 });
+
+

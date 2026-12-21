@@ -308,3 +308,28 @@ input {
         font-size: 2rem;
     }
 }
+
+/* Product detail image */
+.detail-product-image {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: 360px;
+    object-fit: contain;
+    border-radius: 14px;
+    margin: auto;
+}
+
+.product-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 360px;
+}
+
+.product-visual #product-icon {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+

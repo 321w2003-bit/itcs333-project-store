@@ -1,54 +1,60 @@
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Campus Marketplace</title>
-  <link rel="stylesheet" href="nav.css">
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Campus Marketplace</title>
 
-    main {
-      padding: 24px;
-    }
-
-    .error-banner {
-      background: #fdecea;
-      color: #b71c1c;
-      border: 1px solid #f5c6c0;
-      padding: 10px 14px;
-      border-radius: 4px;
-      margin: 12px 0;
-      display: none;
-    }
-
-    .products {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .card {
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      padding: 12px;
-    }
-  </style>
+    <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="styleAll.css">
+    <link rel="stylesheet" href="home.css">
 </head>
-<body>
-  <main>
-    <div id="error-banner" class="error-banner" role="alert"></div>
-    <section id="app">
-      <h2>Products</h2>
-      <div id="product-list" class="products"></div>
-    </section>
-  </main>
 
-  <script src="app.js"></script>
-  <script src="nav.js"></script>
+<body>
+
+    <main class="home-page">
+
+        <section class="home-hero">
+            <div class="hero-content">
+                <p class="hero-label">CAMPUS MARKETPLACE</p>
+
+                <h1>Everything for Your Campus Life.</h1>
+
+                <p class="hero-description">
+                    Discover useful products for studying and everyday needs.
+                </p>
+
+                <a href="/catalog/products.html" class="hero-button">
+                    Explore Products
+                </a>
+            </div>
+        </section>
+
+        <section class="home-products">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">OUR COLLECTION</p>
+                    <h2>Featured Products</h2>
+                    <p>Find what you need for your studies.</p>
+                </div>
+
+                <a href="/catalog/products.html" class="view-all">
+                    View All Products →
+                </a>
+            </div>
+
+            <div id="error-banner" role="alert"></div>
+            <div id="app"></div>
+
+            <div id="product-list" class="product-grid"></div>
+
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+    <script src="nav.js"></script>
+
 </body>
 </html>

@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 
 
 // Show a red error message in the banner at the top of the page.

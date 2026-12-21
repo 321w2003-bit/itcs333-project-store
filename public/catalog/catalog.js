@@ -117,6 +117,14 @@ if (detail) {
 
             const p = await getJson('/products/' + id);
 
+            const productIcons = {
+                'notebook': '📓',
+                'pen': '🖊️',
+                'usb drive 32gb': '💾',
+                'web development book': '📘',
+                'headphones': '🎧'
+            };
+
             icon.textContent = productIcons[p.name.toLowerCase()] || '🛍️';
 
             addText(info, 'h2', p.name);
@@ -196,3 +204,5 @@ if (detail) {
         }
     })();
 }
+
+
